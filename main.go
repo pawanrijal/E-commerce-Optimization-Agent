@@ -18,9 +18,9 @@ import (
 
 func main() {
 	ctx := context.Background()
-	_ = InitializeModel(ctx)
+	model := InitializeModel(ctx)
 
-	productAnalyst, copywriter, pricingStrategist, campaignManager, err := createSpecialistAgents(InitializeModel(ctx))
+	productAnalyst, copywriter, pricingStrategist, campaignManager, err := createSpecialistAgents(model)
 	if err != nil {
 		log.Fatalf("Failed to create specialist agents: %v", err)
 	}
